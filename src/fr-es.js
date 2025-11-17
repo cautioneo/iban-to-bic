@@ -16,7 +16,7 @@ module.exports = async () => {
   }, {});
 
   for (const bank of banks) {
-    const riadCode = bank.RIAD_CODE;
+    const riadCode = bank['﷽RIAD_CODE'];
     const riadCountry = riadCode.substring(0, 2).toLowerCase();
     if (!consideredCountries.includes(riadCountry) || !bank.BIC) continue;
 

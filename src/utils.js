@@ -38,7 +38,7 @@ async function writeOutputs(name, bankCodesObj) {
 }
 
 async function downloadXLSX(url, sheet) {
-  const doc = xlsx.read(await (await fetch(url)).buffer(), { type: 'buffer' });
+  const doc = xlsx.read(await (await fetch(url)).arrayBuffer(), { type: 'buffer' });
   return sheet ? doc.Sheets[sheet] : doc;
 }
 
@@ -50,7 +50,7 @@ async function downloadCSV(url, options, encoding, linesModifier) {
   const fetchRes = await fetch(url);
   let text;
   if (encoding) {
-    text = iconv.decode(await fetchRes.buffer(), encoding);
+    text = iconv.decode(await fetchRes.text(), encoding);
   } else {
     text = await fetchRes.text();
   }

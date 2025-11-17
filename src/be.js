@@ -21,7 +21,7 @@ module.exports = async () => {
     'Q_FULL_LIST_XLS_REPORT',
   );
 
-  assertTableHead(worksheet, 2, [
+  assertTableHead(worksheet, 1, [
     'T_Identification_Number',
     'Biccode',
     'T_Institutions_Dutch',
